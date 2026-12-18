@@ -1,0 +1,379 @@
+:root {
+  --bg-deep: #040e0b;
+  --bg-card: #0b1f19;
+  --bg-elevated: #112d24;
+  --emerald: #34d399;
+  --emerald-dim: #10b981;
+  --gold: #fbbf24;
+  --sky: #38bdf8;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-deep);
+  color: #e6f4ee;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.18), transparent 42%),
+    radial-gradient(circle at 85% 16%, rgba(56, 189, 248, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(251, 191, 36, 0.08), transparent 46%);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* 3D Perspective Floor Grid */
+.scene-grid-3d {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.scene-grid-3d::before {
+  content: '';
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -25%;
+  height: 72vh;
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(680px) rotateX(66deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 85%);
+}
+
+/* Floating 3D Ambient Orbs & Leaves */
+@keyframes float3D {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  50% { transform: translate3d(0, -20px, 24px) rotateX(10deg) rotateY(14deg) rotateZ(6deg); }
+}
+
+.bg-leaf {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0.09;
+  z-index: 0;
+  filter: drop-shadow(0 18px 24px rgba(16, 185, 129, 0.35));
+  animation: float3D 9s ease-in-out infinite;
+}
+
+/* Multi-Layer 3D Extruded Heading */
+.title-3d {
+  color: #f0fdf4;
+  text-shadow:
+    0 1px 0 #34d399,
+    0 2px 0 #10b981,
+    0 3px 0 #059669,
+    0 4px 0 #047857,
+    0 5px 0 #065f46,
+    0 6px 0 #064e3b,
+    0 14px 30px rgba(0, 0, 0, 0.75),
+    0 0 36px rgba(52, 211, 153, 0.35);
+  letter-spacing: -0.025em;
+  transform: translateZ(20px);
+}
+
+/* 3D Floating Glassmorphic Capsule Navbar */
+.nav-capsule-3d {
+  background: linear-gradient(180deg, rgba(16, 42, 34, 0.92), rgba(8, 22, 18, 0.92));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-bottom: 3px solid rgba(6, 78, 59, 0.9);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Animated Iridescent 3D Search Ring */
+@keyframes ringFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glow-search-shell {
+  position: relative;
+  border-radius: 9999px;
+  padding: 3px;
+  background: linear-gradient(90deg, #4285F4, #6C63FF, #9B72CB, #D96570, #34D399, #4285F4);
+  background-size: 300% 300%;
+  animation: ringFlow 6s ease infinite;
+  box-shadow:
+    0 10px 0 rgba(4, 24, 18, 0.9),
+    0 18px 38px rgba(66, 133, 244, 0.32),
+    0 0 48px rgba(52, 211, 153, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.glow-search-shell:hover,
+.glow-search-shell:focus-within {
+  box-shadow:
+    0 12px 0 rgba(4, 24, 18, 0.95),
+    0 22px 46px rgba(155, 114, 203, 0.48),
+    0 0 60px rgba(52, 211, 153, 0.36);
+  transform: translateY(-2px);
+}
+
+.glow-search-inner {
+  background: linear-gradient(180deg, #0d241d 0%, #081712 100%);
+  border-radius: 9999px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* True Beveled 3D Slabs & Interactive Tilt Cards */
+.card-3d {
+  position: relative;
+  background: linear-gradient(155deg, rgba(19, 49, 40, 0.97) 0%, rgba(10, 27, 22, 0.98) 60%, rgba(6, 18, 14, 0.99) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  border-top: 1px solid rgba(167, 243, 208, 0.28);
+  border-bottom: 4px solid #042f24;
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.62),
+    0 6px 0 rgba(4, 47, 36, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  border-color: rgba(52, 211, 153, 0.5);
+  box-shadow:
+    0 28px 54px rgba(0, 0, 0, 0.72),
+    0 8px 0 rgba(6, 78, 59, 0.95),
+    0 0 32px rgba(52, 211, 153, 0.2);
+}
+
+/* 3D Pop-Out Inner Layer for Tilt Cards */
+.pop-3d {
+  transform: translateZ(18px);
+}
+
+/* 3D Section Divider Header */
+.section-header-3d {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(16, 42, 34, 0.85), rgba(8, 23, 18, 0.9));
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  border-bottom: 3px solid #042f24;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Pushable Tactile 3D Buttons */
+.btn-3d {
+  background: linear-gradient(180deg, #6ee7b7 0%, #34d399 45%, #10b981 100%);
+  color: #041d15;
+  font-weight: 800;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 5px 0 #047857,
+    0 10px 22px rgba(16, 185, 129, 0.36);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+}
+
+.btn-3d:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 #047857,
+    0 14px 26px rgba(16, 185, 129, 0.46);
+}
+
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #047857,
+    0 4px 10px rgba(16, 185, 129, 0.25);
+}
+
+/* 3D Recessed Well */
+.well-3d {
+  background: linear-gradient(180deg, #05110d 0%, #091c16 100%);
+  border: 1px solid rgba(52, 211, 153, 0.16);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.72);
+}
+
+/* Bioacoustics Equalizer Bars */
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  width: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to top, #10b981, #38bdf8);
+  transform-origin: bottom;
+  transform: scaleY(0.25);
+  transition: transform 0.2s ease;
+}
+
+.eq-playing .eq-bar {
+  animation: eqBounce 0.75s ease-in-out infinite;
+}
+
+.eq-playing .eq-bar:nth-child(2) { animation-delay: 0.12s; }
+.eq-playing .eq-bar:nth-child(3) { animation-delay: 0.24s; }
+.eq-playing .eq-bar:nth-child(4) { animation-delay: 0.36s; }
+.eq-playing .eq-bar:nth-child(5) { animation-delay: 0.48s; }
+.eq-playing .eq-bar:nth-child(6) { animation-delay: 0.18s; }
+
+/* Custom Range Sliders */
+input[type="range"].bio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(52, 211, 153, 0.18);
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].bio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #34d399;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #05110d; }
+::-webkit-scrollbar-thumb { background: #14382c; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #1f5443; }
+
+/* Leaflet dark tweaks */
+.leaflet-container {
+  background: #081712;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+/* Multi-Depth Floating 3D Botanical Leaves Layer */
+.floating-leaves-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@keyframes leafDriftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 10px) rotate3d(1, 0.5, 0.3, -8deg);
+  }
+  50% {
+    transform: translate3d(18px, -28px, 45px) rotate3d(1, 0.8, 0.5, 16deg);
+  }
+}
+
+@keyframes leafDriftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 20px) rotate3d(0.4, 1, 0.4, 12deg);
+  }
+  50% {
+    transform: translate3d(-22px, -24px, 55px) rotate3d(0.7, 1, 0.2, -14deg);
+  }
+}
+
+.leaf-float-3d {
+  position: absolute;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55));
+}
+
+.leaf-drift-a {
+  animation: leafDriftA 9.5s ease-in-out infinite;
+}
+
+.leaf-drift-b {
+  animation: leafDriftB 11.5s ease-in-out infinite;
+}
+
+/* Search Bar + Right Sidebar Photo Feature Layout */
+.search-row-3d {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .search-row-3d {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+.photo-sidebar-3d {
+  background: linear-gradient(155deg, rgba(16, 46, 37, 0.96), rgba(7, 21, 16, 0.98));
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  border-top: 1px solid rgba(167, 243, 208, 0.35);
+  border-bottom: 4px solid #042f24;
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.58),
+    0 5px 0 rgba(4, 47, 36, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-sidebar-3d:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow:
+    0 22px 38px rgba(0, 0, 0, 0.68),
+    0 6px 0 rgba(6, 78, 59, 0.95),
+    0 0 26px rgba(52, 211, 153, 0.22);
+}
+
+/* Logical Organism Classification Callout */
+.logic-verdict-box {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.1), rgba(9, 28, 22, 0.92));
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* Tattva AI Mode Tactile 3D Styling */
+.btn-ai-mode {
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.24), rgba(124, 93, 250, 0.26), rgba(52, 211, 153, 0.24));
+  border: 1px solid rgba(155, 114, 203, 0.55);
+  border-bottom: 3px solid rgba(76, 29, 149, 0.9);
+  color: #f0fdf4;
+  transition: transform 0.14s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.btn-ai-mode.active,
+.btn-ai-mode:hover {
+  background: linear-gradient(135deg, #4285F4, #7c5dfa, #10b981);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(124, 93, 250, 0.45);
+}
+
+.ai-bubble-user {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.16));
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  border-bottom: 3px solid #047857;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
